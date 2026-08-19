@@ -1,0 +1,216 @@
+/* =====================================================
+   Sintonía al Día FM/AM — versión web
+   Identidad: Rojo #E53935 / Celeste #4FC3F7
+   Tema oscuro por defecto, claro opcional.
+   ===================================================== */
+
+:root {
+  --rojo: #E53935;
+  --celeste: #4FC3F7;
+  --fondo: #0D1117;
+  --superficie: #161B27;
+  --superficie2: #1E2534;
+  --texto: #E8EAF0;
+  --texto2: #9AA4B8;
+}
+
+/* Tema claro (activable desde Ajustes) */
+body.light {
+  --fondo: #F7F9FC;
+  --superficie: #FFFFFF;
+  --superficie2: #E9EEF5;
+  --texto: #13181F;
+  --texto2: #5A6373;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+  min-height: 100vh;
+  padding-bottom: 76px; /* espacio de la barra inferior */
+}
+
+/* ---------- Barra superior fija ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 16px;
+  background: var(--fondo);
+}
+.topbar h1 { font-size: 1.15rem; font-weight: 800; }
+.topbar .fm { color: var(--celeste); font-weight: 800; }
+.icon-btn {
+  background: none; border: none; font-size: 1.3rem; cursor: pointer;
+  padding: 6px; border-radius: 10px; color: var(--texto);
+}
+.icon-btn.active { color: var(--celeste); }
+
+/* ---------- Reproductor destacado ---------- */
+.player {
+  position: sticky; top: 54px; z-index: 19;
+  display: flex; align-items: center; gap: 14px;
+  margin: 0 12px 10px; padding: 14px;
+  background: var(--superficie2);
+  border-radius: 22px;
+}
+.player-logo {
+  width: 76px; height: 76px; border-radius: 16px;
+  object-fit: cover; background: var(--superficie);
+  flex-shrink: 0;
+}
+.player-logo.fallback {
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2rem; background: #0288D1; color: #fff;
+}
+.player-info { flex: 1; min-width: 0; }
+.player-name {
+  font-weight: 700; font-size: 1.05rem;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.player-detail {
+  font-size: .8rem; color: var(--texto2);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.player-status { font-size: .8rem; color: var(--celeste); }
+.play-btn {
+  width: 60px; height: 60px; border-radius: 50%;
+  border: none; cursor: pointer; flex-shrink: 0;
+  font-size: 1.5rem; color: #fff;
+  background: var(--celeste);
+  transition: background .2s;
+}
+.play-btn.playing { background: var(--rojo); }
+
+/* ---------- Pestañas ---------- */
+.tab { display: none; padding: 4px 12px; }
+.tab.active { display: block; }
+
+/* Grilla "Mis Radios": 3 columnas con logos grandes */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+@media (min-width: 700px) { .grid { grid-template-columns: repeat(5, 1fr); } }
+.grid-item {
+  background: var(--superficie);
+  border-radius: 18px; padding: 10px;
+  text-align: center; cursor: pointer;
+  position: relative;
+  transition: transform .1s;
+}
+.grid-item:active { transform: scale(.96); }
+.grid-item img, .grid-item .logo-fallback {
+  width: 100%; aspect-ratio: 1; border-radius: 14px;
+  object-fit: cover; background: var(--superficie2);
+}
+.grid-item .logo-fallback {
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem; font-weight: 800; color: #fff; background: #0288D1;
+}
+.grid-item .name {
+  margin-top: 6px; font-size: .75rem; font-weight: 600;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.grid-item.active::after {
+  content: ""; position: absolute; top: 14px; right: 14px;
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--rojo);
+}
+.grid-item .remove {
+  position: absolute; top: 4px; left: 4px;
+  background: rgba(0,0,0,.55); color: #fff;
+  border: none; border-radius: 50%;
+  width: 24px; height: 24px; cursor: pointer;
+  font-size: .8rem; display: none;
+}
+.grid-item:hover .remove { display: block; }
+
+/* ---------- Búsqueda ---------- */
+.search {
+  width: 100%; padding: 13px 16px; margin: 6px 0 12px;
+  border-radius: 14px; border: 1px solid var(--superficie2);
+  background: var(--superficie); color: var(--texto);
+  font-size: .95rem; outline: none;
+}
+.search:focus { border-color: var(--celeste); }
+.result-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 8px 4px; cursor: pointer;
+  border-radius: 12px;
+}
+.result-row:hover { background: var(--superficie); }
+.result-row img, .result-row .logo-fallback {
+  width: 48px; height: 48px; border-radius: 12px;
+  object-fit: cover; background: var(--superficie2); flex-shrink: 0;
+}
+.result-row .logo-fallback {
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; color: #fff; background: #0288D1;
+}
+.result-info { flex: 1; min-width: 0; }
+.result-name {
+  font-weight: 600;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.result-detail {
+  font-size: .78rem; color: var(--texto2);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.fav-btn {
+  background: none; border: none; font-size: 1.3rem;
+  cursor: pointer; color: var(--texto2); flex-shrink: 0;
+}
+.fav-btn.on { color: var(--celeste); }
+
+/* ---------- Ajustes ---------- */
+#tab-ajustes h2 { font-size: 1.05rem; margin: 20px 0 8px; }
+.hint { font-size: .85rem; color: var(--texto2); margin-bottom: 10px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; margin: 8px 0; }
+.btn {
+  padding: 11px 18px; border-radius: 14px; border: 1px solid var(--superficie2);
+  background: var(--superficie); color: var(--texto);
+  cursor: pointer; font-size: .9rem; font-weight: 600;
+}
+.btn.primary { background: var(--rojo); border-color: var(--rojo); color: #fff; }
+.btn.danger { border-color: var(--rojo); color: var(--rojo); background: none; }
+.credits { margin-top: 32px; font-size: .75rem; color: var(--texto2); }
+
+/* ---------- Barra inferior ---------- */
+.tabbar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+  display: flex;
+  background: var(--superficie);
+  border-top: 1px solid var(--superficie2);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.tabbtn {
+  flex: 1; padding: 10px 0 8px;
+  background: none; border: none; cursor: pointer;
+  color: var(--texto2); font-size: 1.1rem;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+}
+.tabbtn span { font-size: .68rem; font-weight: 600; }
+.tabbtn.active { color: var(--celeste); }
+
+/* ---------- Diálogo del temporizador ---------- */
+dialog {
+  border: none; border-radius: 20px;
+  background: var(--superficie); color: var(--texto);
+  padding: 22px; width: min(92vw, 340px);
+  margin: auto;
+}
+dialog::backdrop { background: rgba(0,0,0,.6); }
+dialog h2 { margin-bottom: 12px; font-size: 1.1rem; }
+.timer-options {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 8px; margin-bottom: 14px;
+}
+
+.empty {
+  text-align: center; color: var(--texto2);
+  padding: 40px 20px; line-height: 1.6;
+}

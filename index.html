@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Sintonía al Día FM/AM</title>
+<meta name="description" content="Radio en vivo sin publicidad ni registro. Diseñada y desarrollada por Carlos Vena.">
+<meta name="theme-color" content="#0D1117">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230D1117'/%3E%3Crect x='15' y='42' width='70' height='38' rx='6' fill='%234FC3F7'/%3E%3Cline x1='32' y1='42' x2='72' y2='18' stroke='%234FC3F7' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='34' cy='61' r='11' fill='%23E53935'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<!-- ===== Barra superior fija: nombre + temporizador ===== -->
+<header class="topbar">
+  <h1>Sintonía al Día <span class="fm">FM/AM</span></h1>
+  <button id="btnTimer" class="icon-btn" title="Temporizador de apagado">🌙</button>
+</header>
+
+<!-- ===== Reproductor Activo (sticky, destacado) ===== -->
+<section class="player" id="playerCard">
+  <img id="playerLogo" class="player-logo" alt="" hidden>
+  <div id="playerLogoFallback" class="player-logo fallback">📻</div>
+  <div class="player-info">
+    <div id="playerName" class="player-name">Elegí una radio</div>
+    <div id="playerDetail" class="player-detail"></div>
+    <div id="playerStatus" class="player-status"></div>
+  </div>
+  <button id="btnPlay" class="play-btn" title="Reproducir / Apagar">▶</button>
+</section>
+
+<!-- ===== Contenido de las pestañas ===== -->
+<main id="content">
+
+  <!-- ★ Mis Radios: grilla 3 columnas, orden del usuario, sin límite -->
+  <section id="tab-favoritas" class="tab active">
+    <div id="favGrid" class="grid"></div>
+    <p id="favEmpty" class="empty" hidden>
+      Todavía no guardaste radios.<br>Buscá en 🔍 Explorar y tocá ★
+    </p>
+  </section>
+
+  <!-- 🔍 Explorar: búsqueda en tiempo real (Radio Browser, AR priorizado) -->
+  <section id="tab-explorar" class="tab">
+    <input id="searchInput" class="search" type="search"
+           placeholder="Nombre, frecuencia, ciudad o género…" autocomplete="off">
+    <div id="searchResults" class="results"></div>
+    <p id="searchStatus" class="empty" hidden></p>
+  </section>
+
+  <!-- ⚙ Ajustes: backup y tema -->
+  <section id="tab-ajustes" class="tab">
+    <h2>Copia de seguridad</h2>
+    <p class="hint">Guardá tus radios favoritas en un archivo .json liviano y
+       restauralas en cualquier dispositivo. Sin cuentas, sin nube.
+       El mismo archivo funciona en la app Android.</p>
+    <div class="row">
+      <button id="btnExport" class="btn primary">Exportar</button>
+      <button id="btnImport" class="btn">Importar</button>
+      <input id="fileImport" type="file" accept=".json,application/json" hidden>
+    </div>
+
+    <h2>Apariencia</h2>
+    <div class="row">
+      <button id="btnTheme" class="btn">Cambiar tema claro / oscuro</button>
+    </div>
+
+    <p class="credits">Sintonía al Día FM/AM · Diseñada y desarrollada por Carlos Vena</p>
+  </section>
+</main>
+
+<!-- ===== Barra inferior de 3 pestañas ===== -->
+<nav class="tabbar">
+  <button class="tabbtn active" data-tab="favoritas">★<span>Mis Radios</span></button>
+  <button class="tabbtn" data-tab="explorar">🔍<span>Explorar</span></button>
+  <button class="tabbtn" data-tab="ajustes">⚙<span>Ajustes</span></button>
+</nav>
+
+<!-- ===== Diálogo del temporizador de apagado ===== -->
+<dialog id="timerDialog">
+  <h2>Temporizador de apagado</h2>
+  <p id="timerStatus" class="hint" hidden></p>
+  <div class="timer-options">
+    <button class="btn" data-min="15">15 min</button>
+    <button class="btn" data-min="30">30 min</button>
+    <button class="btn" data-min="45">45 min</button>
+    <button class="btn" data-min="60">60 min</button>
+    <button class="btn" data-min="90">90 min</button>
+    <button class="btn" data-min="120">120 min</button>
+  </div>
+  <div class="row">
+    <button id="btnTimerCancel" class="btn danger" hidden>Cancelar temporizador</button>
+    <button id="btnTimerClose" class="btn">Cerrar</button>
+  </div>
+</dialog>
+
+<audio id="audio" preload="none"></audio>
+<script src="app.js"></script>
+</body>
+</html>
